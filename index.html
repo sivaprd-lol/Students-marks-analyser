@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marks Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">Student performance</span>
+                <h1>Marks, made <span>meaningful.</span></h1>
+                <p>A clear snapshot of your classroom, student by student.</p>
+            </div>
+            <div class="hero-badge">
+                <span class="hero-badge-icon" aria-hidden="true">✦</span>
+                <span>CLASSROOM<br><strong>OVERVIEW</strong></span>
+            </div>
+        </header>
+
+        <section class="entry-panel" aria-labelledby="entryHeading">
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">Add a record</span>
+                    <h2 id="entryHeading">Student details</h2>
+                </div>
+                <span class="step-badge">01 <span> / 02</span></span>
+            </div>
+
+            <form class="form" id="studentForm" novalidate>
+                <div class="field field-name">
+                    <label for="studentName">Student name</label>
+                    <input type="text" id="studentName" placeholder="e.g. Alex Morgan" autocomplete="name" required>
+                </div>
+
+                <div class="field">
+                    <label for="maths">Mathematics <span> / 100</span></label>
+                    <input type="number" id="maths" placeholder="00" min="0" max="100" required>
+                </div>
+
+                <div class="field">
+                    <label for="science">Science <span> / 100</span></label>
+                    <input type="number" id="science" placeholder="00" min="0" max="100" required>
+                </div>
+
+                <div class="field">
+                    <label for="english">English <span> / 100</span></label>
+                    <input type="number" id="english" placeholder="00" min="0" max="100" required>
+                </div>
+
+                <button type="submit" class="add-button">
+                    <span aria-hidden="true">+</span>
+                    Add student
+                </button>
+            </form>
+        </section>
+
+        <p class="message" id="message" role="alert" aria-live="polite"></p>
+
+        <section class="dashboard" aria-label="Class statistics">
+            <article class="stat-card">
+                <span class="stat-icon students-icon" aria-hidden="true">♧</span>
+                <span class="stat-label">Enrolled students</span>
+                <strong class="stat-value" id="totalStudents">0</strong>
+                <span class="stat-note">In this class</span>
+            </article>
+            <article class="stat-card">
+                <span class="stat-icon average-icon" aria-hidden="true">%</span>
+                <span class="stat-label">Class average</span>
+                <strong class="stat-value" id="classAverage">0.00%</strong>
+                <span class="stat-note">Across all subjects</span>
+            </article>
+            <article class="stat-card">
+                <span class="stat-icon passed-icon" aria-hidden="true">✓</span>
+                <span class="stat-label">Overall pass percentage</span>
+                <strong class="stat-value" id="passPercentage">0.00%</strong>
+                <span class="stat-note" id="passedStudentCount">0 of 0 students passed</span>
+            </article>
+            <article class="stat-card topper-card">
+                <span class="stat-icon topper-icon" aria-hidden="true">♛</span>
+                <span class="stat-label">Class topper</span>
+                <strong class="stat-value" id="classTopper">-</strong>
+                <small id="topperScore">No results yet</small>
+            </article>
+        </section>
+
+        <section class="results" aria-labelledby="resultsHeading">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">Class records</span>
+                    <h2 id="resultsHeading">Student Results</h2>
+                    <p class="section-description">Track scores and outcomes for every student.</p>
+                </div>
+                <span class="student-count" id="studentCount">0 students</span>
+            </div>
+
+            <label class="search-field" for="studentSearch">
+                <span aria-hidden="true">⌕</span>
+                <input type="search" id="studentSearch" placeholder="Search students by name" autocomplete="off">
+            </label>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Total</th>
+                            <th>Average</th>
+                            <th>Percentage</th>
+                            <th>Result</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultTable"></tbody>
+                </table>
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon" aria-hidden="true">~</div>
+                    <strong id="emptyTitle">No results yet</strong>
+                    <span id="emptyDescription">Add a student to see their marks here.</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
